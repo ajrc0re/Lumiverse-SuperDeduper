@@ -820,7 +820,7 @@ async function deleteCharacterSafely(api, characterId, expectedUpdatedAt) {
 
 // src/backend.ts
 var activeScans = new Map;
-var EXTENSION_VERSION = "1.1.0";
+var EXTENSION_VERSION = "1.1.1";
 function scanOwnerKey(userId) {
   return userId ?? "__extension_owner__";
 }
