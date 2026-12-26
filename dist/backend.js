@@ -652,7 +652,7 @@ async function enrichCharacter(api, character, features, availabilityState, lore
     expressions > 0,
     visibleStoredImages + galleryItemCount > 0
   ];
-  const payloadItemCount2 = alternateGreetings + lorebookIds.length + (lorebookEntries ?? 0) + (scriptCount ?? 0) + embeddedLumiScripts + expressions + visibleStoredImages + galleryItemCount;
+  const payloadItemCount = alternateGreetings + lorebookIds.length + (lorebookEntries ?? 0) + (scriptCount ?? 0) + embeddedLumiScripts + expressions + visibleStoredImages + galleryItemCount;
   return {
     id: character.id,
     name: character.name,
@@ -685,7 +685,7 @@ async function enrichCharacter(api, character, features, availabilityState, lore
       otherExtensionKeys,
       otherExtensionBytes: otherExtensionKeys.reduce((total, entry) => total + entry.bytes, 0),
       categoryCount: knownCategoryFlags.filter(Boolean).length,
-      itemCount: payloadItemCount2
+      itemCount: payloadItemCount
     },
     warnings
   };
@@ -820,7 +820,7 @@ async function deleteCharacterSafely(api, characterId, expectedUpdatedAt) {
 
 // src/backend.ts
 var activeScans = new Map;
-var EXTENSION_VERSION = "0.6.4";
+var EXTENSION_VERSION = "1.1.0";
 function scanOwnerKey(userId) {
   return userId ?? "__extension_owner__";
 }
