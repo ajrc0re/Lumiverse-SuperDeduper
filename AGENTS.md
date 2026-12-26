@@ -23,7 +23,8 @@ git diff --check
 
 ## Versioning and bundles
 
-- Bump the version in both `package.json` and `spindle.json` for every user-facing extension update. The values must match.
+- Bump the version in `package.json`, `spindle.json`, and `EXTENSION_VERSION` in `src/backend.ts` for every user-facing extension update. The values must match.
+- Pushing a new `spindle.json` version to `main` publishes a `vX.Y.Z` GitHub release through `.github/workflows/release.yml`. It stops if the versions or the rebuilt `dist/backend.js` disagree.
 - Lumiverse loads `dist/backend.js` and `dist/frontend.js` directly.
 - Always run `bun run build` after source changes and commit both generated bundles. Do not re-ignore `dist/`; stale installed bundles have previously caused updates to execute old code.
 
