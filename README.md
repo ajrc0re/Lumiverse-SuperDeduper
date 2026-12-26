@@ -52,5 +52,3 @@ bun run build
 ```
 
 Lumiverse loads `dist/backend.js` and `dist/frontend.js`. If `dist/` is absent during installation, Lumiverse can build the TypeScript entry points from `src/`.
-
-See [PLAN.md](PLAN.md) for the complete behavior and acceptance criteria.

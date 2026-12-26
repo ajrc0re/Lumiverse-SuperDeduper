@@ -4,7 +4,7 @@
 
 Lumiverse SuperDeduper is a TypeScript Spindle extension with a browser frontend and Bun backend. People install it from this repository's URL, and its GitHub releases are meant to be imported by [Illarin](https://illarin.com/docs/extension-publishing).
 
-- `README.md` describes current behavior. `PLAN.md` is the original v1 plan: use it for intent, but the code and `README.md` win where they differ. For example, bulk deletion and batch scanning were added after it.
+- `README.md` describes the current behavior. Read it before changing behavior, and keep it up to date.
 - Use the [Lumiverse developer docs](https://docs.lumiverse.chat/) and the types in `lumiverse-spindle-types` as the API reference.
 - `src/backend.ts` handles messages and permissions, `src/scanner.ts` runs scans, `src/core.ts` matches and ranks cards, `src/deletion.ts` deletes safely, and `src/frontend.ts` draws the drawer tab.
 
