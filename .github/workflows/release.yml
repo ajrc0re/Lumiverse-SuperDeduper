@@ -74,14 +74,20 @@ jobs:
           bun run typecheck
           bun test
 
+      # Uses .github/release-notes/<tag>.md when it exists, and otherwise lets
+      # GitHub generate the notes.
       - name: Publish the release
         if: steps.check.outputs.needed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.check.outputs.tag }}
         run: |
+          notes=(--generate-notes)
+          if [[ -f ".github/release-notes/$TAG.md" ]]; then
+            notes=(--notes-file ".github/release-notes/$TAG.md")
+          fi
           gh release create "$TAG" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "SuperDeduper $TAG" \
-            --generate-notes
+            "${notes[@]}"
